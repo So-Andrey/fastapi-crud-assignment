@@ -15,6 +15,8 @@
 │   ├── migrations/
 │   ├── pyproject.toml
 │   └── run.sh
+├── examples/
+│   └── news_reference/
 └── db/
     └── docker-compose.yml
 ```
