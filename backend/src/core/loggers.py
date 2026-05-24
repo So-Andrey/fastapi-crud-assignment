@@ -12,6 +12,7 @@ __all__ = ('set_logging',)
 def set_logging() -> None:
     """
     Модель настройки логирования.
+    Configure application logging.
     """
 
     files = ['.logging.dev.yaml', '.logging.yaml']
@@ -23,5 +24,5 @@ def set_logging() -> None:
             logging.config.dictConfig(config)
             break
     else:
-        print(f'Отсутствуют конфигурационные файлы: {", ".join(files)}')
+        print(f'Отсутствуют конфигурационные файлы / Missing logging config files: {", ".join(files)}')
         exit(0)

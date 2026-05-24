@@ -11,6 +11,7 @@ ModelType = TypeVar('ModelType', bound=Base)
 class CoreException(HTTPException):
     """
     Базовый класс для всех исключений приложения.
+    Base class for all application exceptions.
     """
     def __init__(self, status_code: int, detail: str, headers: dict[str, Any] | None = None):
         super().__init__(status_code=status_code, detail=detail, headers=headers)
@@ -22,6 +23,7 @@ class CoreException(HTTPException):
 class ModelNotFoundException(CoreException, Generic[ModelType]):
     """
     Исключение не найденной модели.
+    Exception for a missing model.
     """
     def __init__(
         self,
@@ -40,6 +42,7 @@ class ModelNotFoundException(CoreException, Generic[ModelType]):
 class ModelFieldNotFoundException(CoreException, Generic[ModelType]):
     """
     Исключение, возникающее при отсутствии модели с указанным значением поля.
+    Exception raised when a model with the specified field value is missing.
     """
     def __init__(
         self,
@@ -55,6 +58,7 @@ class ModelFieldNotFoundException(CoreException, Generic[ModelType]):
 class PermissionDeniedError(CoreException):
     """
     Ошибка, возникающая при недостатке прав для выполнения действия.
+    Error raised when the user does not have enough permissions.
     """
     def __init__(
         self,
@@ -67,6 +71,7 @@ class PermissionDeniedError(CoreException):
 class ModelAlreadyExistsError(CoreException):
     """
     Ошибка, возникающая при попытке создать модель с существующим уникальным полем.
+    Error raised when creating a model with an existing unique field.
     """
     def __init__(self,
                  model: type[ModelType],
@@ -81,6 +86,7 @@ class ModelAlreadyExistsError(CoreException):
 class ValidationError(CoreException):
     """
     Ошибка валидации.
+    Validation error.
     """
     def __init__(self, field: str | list[str], message: str, headers: dict[str, Any] | None = None) -> None:
         detail = f'Validation error in {field}: {message}'
@@ -91,6 +97,7 @@ class ValidationError(CoreException):
 class SortingFieldNotFoundError(CoreException):
     """
     Ошибка, возникающая при невозможности найти поле для сортировки.
+    Error raised when the sorting field cannot be found.
     """
     def __init__(self, 
                  field: str, 
@@ -103,6 +110,7 @@ class SortingFieldNotFoundError(CoreException):
 class FileNotFound(CoreException):
     """
     Исключение, если файл не найден.
+    Exception raised when a file is not found.
     """
     def __init__(self, path: str, headers: dict[str, str] | None = None) -> None:
         detail = f'File {path} not found.'

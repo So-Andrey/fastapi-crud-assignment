@@ -6,7 +6,7 @@ from pydantic import Field, HttpUrl
 T = TypeVar('T')
 
 class PhotoBaseSchema(BaseModel):
-    name: str = Field(..., description="Название фотографии новости")
+    name: str = Field(..., description="Название фотографии новости / News photo name")
     news_id: Optional[UUID] = None
 
 class PhotoCreateSchema(CreateBaseModel, PhotoBaseSchema):
@@ -44,7 +44,7 @@ class NewsBaseSchema(BaseModel):
     is_pinned: bool
 
 class NewsCreateSchema(CreateBaseModel, NewsBaseSchema):
-    photo: Optional[PhotoCreateSchema] = Field(None, description="Фотография новости (опционально)")
+    photo: Optional[PhotoCreateSchema] = Field(None, description="Фотография новости (опционально) / News photo (optional)")
 
 class NewsCreateDBSchema(CreateBaseModel, NewsBaseSchema):
     pass

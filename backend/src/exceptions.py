@@ -11,6 +11,7 @@ async def core_exception_handler(request: Request, exc: CoreException):
 def apply_exceptions_handlers(app: FastAPI) -> FastAPI:
     """
     Применяем глобальные обработчики исключений.
+    Apply global exception handlers.
     """
     app.exception_handler(CoreException)(core_exception_handler)
     

@@ -1,5 +1,6 @@
 """
 Основной модуль для middleware приложения.
+Main module for application middleware.
 """
 
 from fastapi import FastAPI
@@ -11,6 +12,7 @@ from .settings import settings
 def apply_middleware(app: FastAPI) -> FastAPI:
     """
     Применяем middleware.
+    Apply middleware.
     """
     app.add_middleware(
         CORSMiddleware,

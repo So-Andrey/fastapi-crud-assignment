@@ -3,13 +3,16 @@
 Учебный бойлерплейт для задания по FastAPI: нужно реализовать CRUD для курсов.
 
 Основное задание находится в `TASK.md`, архитектурная памятка - в `ARCHITECTURE.md`.
+English versions: `TASK_en.md`, `ARCHITECTURE_en.md`, `README_en.md`.
 
 ## Структура
 
 ```text
 .
 ├── TASK.md
+├── TASK_en.md
 ├── ARCHITECTURE.md
+├── ARCHITECTURE_en.md
 ├── backend/
 │   ├── src/
 │   ├── migrations/

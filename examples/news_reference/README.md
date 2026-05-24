@@ -1,4 +1,6 @@
-﻿# News Reference
+# News Reference
+
+English version: `README_en.md`.
 
 Это пример модуля с похожей архитектурой.
 

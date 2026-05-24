@@ -1,5 +1,6 @@
 """
 Модуль, содержащий базовые схемы.
+Module containing base schemas.
 """
 
 import uuid
@@ -13,6 +14,7 @@ from datetime import datetime, timezone
 class CreateBaseModel(BaseModel):
     """
     Контракт для создания моделей.
+    Contract for model creation schemas.
     """
 
     model_config = ConfigDict(from_attributes=True)
@@ -23,6 +25,7 @@ class CreateBaseModel(BaseModel):
 class UpdateBaseModel(BaseModel):
     """
     Контракт обновления моделей.
+    Contract for model update schemas.
     """
 
     model_config = ConfigDict(from_attributes=True)
@@ -33,6 +36,7 @@ class UpdateBaseModel(BaseModel):
 class StatusOkSchema(BaseModel):
     """
     Схема успешного результата.
+    Successful result schema.
     """
 
     status: str = 'ok'
@@ -41,6 +45,7 @@ class StatusOkSchema(BaseModel):
 class PaginationSchema(BaseModel):
     """
     Схема пагинации с помощью limit и offset.
+    Pagination schema using limit and offset.
     """
 
     limit: int
@@ -53,6 +58,7 @@ T = TypeVar('T')
 class PaginationResultSchema(BaseModel, Generic[T]):
     """
     Схема результата пагинации.
+    Pagination result schema.
     """
 
     objects: list[T]
@@ -62,6 +68,7 @@ class PaginationResultSchema(BaseModel, Generic[T]):
 class InputApiSchema(BaseModel):
     """
     Входная API схема.
+    Input API schema.
     """
 
     model_config = ConfigDict(
@@ -74,6 +81,7 @@ class InputApiSchema(BaseModel):
 class OutputApiSchema(BaseModel):
     """
     Выходная API схема.
+    Output API schema.
     """
 
     model_config = ConfigDict(
@@ -84,12 +92,14 @@ class OutputApiSchema(BaseModel):
 
 class TimestampMixin(BaseModel):
     created_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),  # Используем timezone-aware datetime
-        description="Дата и время создания"
+        default_factory=lambda: datetime.now(timezone.utc),  # Используем timezone-aware datetime.
+        # Use timezone-aware datetime.
+        description="Дата и время создания / Creation datetime"
     )
     updated_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),  # Используем timezone-aware datetime
-        description="Дата и время последнего обновления"
+        default_factory=lambda: datetime.now(timezone.utc),  # Используем timezone-aware datetime.
+        # Use timezone-aware datetime.
+        description="Дата и время последнего обновления / Last update datetime"
     )
 
     def update_timestamp(self):

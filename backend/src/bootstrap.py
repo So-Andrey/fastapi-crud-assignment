@@ -12,6 +12,7 @@ from .router import apply_routes
 async def lifespan(app: FastAPI):
     """
     Предварительная инициализация приложения.
+    Application startup initialization.
     """
     set_logging()
 

@@ -37,7 +37,9 @@ AsyncSessionFactory = async_sessionmaker(
 )
 
 class Base(AsyncAttrs, DeclarativeBase):
-    """Базовый класс для всех моделей"""
+    """Базовый класс для всех моделей.
+    Base class for all models.
+    """
     metadata = metadata
 
     id: Mapped[int] = mapped_column(
@@ -47,7 +49,9 @@ class Base(AsyncAttrs, DeclarativeBase):
     )
 
 async def get_async_session() -> AsyncGenerator[AsyncSession, None]:
-    """Генератор асинхронных сессий для FastAPI"""
+    """Генератор асинхронных сессий для FastAPI.
+    Async session generator for FastAPI.
+    """
     async with AsyncSessionFactory() as session:
         # logger.debug(f"ASYNC Pool: {asyncio_engine.pool.status()}")
         yield session

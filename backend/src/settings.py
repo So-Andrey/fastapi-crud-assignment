@@ -15,6 +15,7 @@ __all__ = (
 class Db(BaseModel):
     """
     Настройки для подключения к базе данных.
+    Database connection settings.
     """
 
     host: str
@@ -34,6 +35,7 @@ class Db(BaseModel):
 class Settings(BaseSettings):
     """
     Настройки модели.
+    Application settings model.
     """
 
     debug: bool

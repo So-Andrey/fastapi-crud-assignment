@@ -134,7 +134,8 @@ class BaseRepositoryImpl(Generic[ModelType, ReadSchemaType, CreateSchemaType, Up
                 search_where: sa.ColumnElement[Any] = sa.false()
                 for sb in search_by:
                     column = getattr(self.model_type, sb)
-                    # Для ENUM используем точное сравнение
+                    # Для ENUM используем точное сравнение.
+                    # Use exact matching for ENUM values.
                     if hasattr(column, 'type') and isinstance(column.type, sa.Enum):
                         search_where = sa.or_(search_where, column == search)
                     else:
@@ -243,7 +244,8 @@ class BaseRepositoryImpl(Generic[ModelType, ReadSchemaType, CreateSchemaType, Up
     def _extract_field_name(self, error_message: str, create_schema_type: type[CreateSchemaType]) -> str:
         """Extract field name from PostgreSQL error message"""
         
-        # Паттерн для PostgreSQL: Key (email)=(value) already exists
+        # Паттерн для PostgreSQL: Key (email)=(value) already exists.
+        # PostgreSQL pattern: Key (email)=(value) already exists.
         key_pattern = r'Key \((\w+)\)='
         match = re.search(key_pattern, error_message, re.IGNORECASE)
         

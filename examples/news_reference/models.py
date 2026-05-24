@@ -25,7 +25,7 @@ class PhotoNews(Base, TimestampMixin, FileMixin):
     id = Column(PostgresUUID(as_uuid=True), primary_key=True, default=uuid4)
     news_id = Column(
         PostgresUUID(as_uuid=True),
-        ForeignKey("news.id"),  # ← Добавлен внешний ключ
+        ForeignKey("news.id"),  # Добавлен внешний ключ. / Foreign key added.
         nullable=False,
     )    
     news = relationship("News", back_populates="photo")

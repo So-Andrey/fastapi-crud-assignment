@@ -16,7 +16,9 @@ from .use_cases.delete_news import DeleteNewsUseCaseProtocol, DeleteNewsUseCase
 from .use_cases.get_all_news import GetAllNewsUseCaseProtocol, GetAllNewsUseCase
 
 def get_news_file_service() -> FileServiceProtocol:
-    """Зависимость для работы с изображениями новостей."""
+    """Зависимость для работы с изображениями новостей.
+    Dependency for working with news images.
+    """
     return get_image_service("news-files")
 
 def __get_news_repository(session: AsyncSession = Depends(get_async_session)) -> NewsRepositoryProtocol:
@@ -28,7 +30,9 @@ def __get_photo_repository(session: AsyncSession = Depends(get_async_session)) -
 def get_photo_service(photo_repository: PhotoRepositoryProtocol = Depends(__get_photo_repository),
                      file_service: FileServiceProtocol = Depends(get_news_file_service)
                      ) -> PhotoServiceProtocol:
-    """Зависимость для работы с фотографиями новостей."""
+    """Зависимость для работы с фотографиями новостей.
+    Dependency for working with news photos.
+    """
     return PhotoService(photo_repository, file_service)
 
 def get_news_service(news_repository: NewsRepositoryProtocol = Depends(__get_news_repository),

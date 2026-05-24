@@ -87,11 +87,13 @@ class NewsService(NewsServiceProtocol):
         logger.info(f"Getting all news with limit={limit}, offset={offset}")
         paginated_news = await self.news_repository.get_all(limit=limit, offset=offset)
         
-        # Преобразуем SQLAlchemy модели в Pydantic модели
+        # Преобразуем SQLAlchemy модели в Pydantic модели.
+        # Convert SQLAlchemy models to Pydantic models.
         news_schemas = [NewsReadSchema.model_validate(news, from_attributes=True) for news in paginated_news.objects]
     
         
-        # Создаем PaginationResultSchema с помощью model_validate
+        # Создаем PaginationResultSchema с помощью model_validate.
+        # Create PaginationResultSchema using model_validate.
         return PaginationResultSchema[NewsReadSchema].model_validate({
             "count": paginated_news.count,
             "objects": news_schemas
